@@ -17,7 +17,7 @@ public class IntakeSubsystem extends SubsystemBase {
   private final TalonFX intakeMotor;
 
   // TODO: set rps
-  private static final double TARGET_DUTYCYCLE = 1.0;
+  private static final double TARGET_DUTYCYCLE = 0.5;
 
   public IntakeSubsystem() {
     // TODO: check with mech if motor on canivore or roborio
@@ -59,7 +59,7 @@ public class IntakeSubsystem extends SubsystemBase {
             () -> {
               stopIntake();
             })
-        .withName("Run Intake");
+        .withName("Run Intake1");
   }
 
   private void runIntake(double dutycycle) {

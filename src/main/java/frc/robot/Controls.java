@@ -98,13 +98,13 @@ public class Controls {
           .whileTrue(s.intakeSubsystem.startIntake()); // intake with 1 motor
     }
     if (s.intakeV2 != null) {
-      driverController.rightTrigger().whileTrue(s.intakeV2.startIntake()); // intake with 2 motors
+      driverController.a().whileTrue(s.intakeV2.startIntake()); // intake with 2 motors
     }
-    if (s.intakeV3 != null) {
+    // if (s.intakeV3 != null) {
       driverController
-          .leftBumper()
+          .x()
           .whileTrue(s.intakeV3.startIntake()); // intake with 2 motors again
-    }
+    // }
     if (s.claudeTake != null) {
       driverController
           .leftTrigger()
@@ -145,7 +145,7 @@ public class Controls {
             .withName("Drive"));
 
     driverController
-        .a()
+        .b()
         .whileTrue(Commands.run(() -> s.drivebaseSubsystem.setControl(brake)).withName("Brake"));
 
     // reset pose incase vision is bugging

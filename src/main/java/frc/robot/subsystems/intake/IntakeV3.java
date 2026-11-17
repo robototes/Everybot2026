@@ -18,10 +18,10 @@ public class IntakeV3 {
 
   private final TalonFX intakeThree;
   private final TalonFX intakeFOUR;
-  private static final double TARGET_DUTYCYCLE = 1.0;
+  private static final double TARGET_DUTYCYCLE = 0.5;
 
   private final Follower followRequest =
-      new Follower(Hardware.IntakeThree, MotorAlignmentValue.Aligned);
+      new Follower(Hardware.IntakeThree, MotorAlignmentValue.Opposed);
 
   public IntakeV3() {
     intakeThree = new TalonFX(Hardware.IntakeThree);
@@ -57,7 +57,7 @@ public class IntakeV3 {
             () -> {
               stopIntake();
             })
-        .withName("Run Intake");
+        .withName("Run Intake3");
   }
 
   private void runIntake(double dutycycle) {

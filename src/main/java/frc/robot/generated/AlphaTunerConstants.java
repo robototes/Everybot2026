@@ -92,7 +92,7 @@ public class AlphaTunerConstants {
   private static final boolean kInvertLeftSide = false;
   private static final boolean kInvertRightSide = true;
 
-  private static final int kPigeonId = 10;
+  private static final int kPigeonId = 60;
 
   // These are only used for simulation
   private static final MomentOfInertia kSteerInertia = KilogramSquareMeters.of(0.01);
@@ -167,8 +167,8 @@ public class AlphaTunerConstants {
   private static final Distance kBackLeftYPos = Inches.of(8.748);
 
   // Back Right
-  private static final int kBackRightDriveMotorId = 10;
-  private static final int kBackRightSteerMotorId = 11;
+  private static final int kBackRightDriveMotorId = 20;
+  private static final int kBackRightSteerMotorId = 21;
   private static final int kBackRightEncoderId = 12;
   private static final Angle kBackRightEncoderOffset = Rotations.of(-0.435791015625);
   private static final boolean kBackRightSteerMotorInverted = false;
