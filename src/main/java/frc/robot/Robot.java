@@ -4,9 +4,6 @@
 
 package frc.robot;
 
-import static frc.robot.Subsystems.SubsystemConstants.DRIVEBASE_ENABLED;
-
-import com.pathplanner.lib.commands.FollowPathCommand;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -28,17 +25,20 @@ import edu.wpi.first.wpilibj.smartdashboard.Mechanism2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.Subsystems.SubsystemConstants;
-import frc.robot.subsystems.auto.AutoBuilderConfig;
-import frc.robot.subsystems.auto.AutoLogic;
-import frc.robot.subsystems.auto.AutonomousField;
+import frc.robot.sim.ShowVisionOnField;
+import frc.robot.sim.SimWrapper;
+import frc.robot.subsystems.auto.BLine.Autos;
+import frc.robot.subsystems.auto.BLine.BLinesField;
 import frc.robot.util.AllianceUtils;
 import frc.robot.util.BuildInfo;
 import frc.robot.util.DriveStateNtLogger;
 import frc.robot.util.DriveStateSignalLogger;
 import frc.robot.util.GCMonitor;
 import frc.robot.util.HubShiftUtil;
-import frc.robot.util.simulation.RobotSim;
 import frc.robot.util.tuning.LauncherConstants;
+
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -50,12 +50,19 @@ public class Robot extends TimedRobot {
   private final Controls controls;
   public final Subsystems subsystems;
   private final PowerDistribution PDH;
-  private final RobotSim robotSim;
   private final Mechanism2d mechanismRobot;
   private static final double BROWNOUT_VOLTAGE = 7.0;
   private static final double DATA_LOG_FLUSH_PERIOD_S = 1.0 / 14.0; // 14 Hz flush
   private final DriveStateNtLogger driveBaseSim;
   private final DriveStateSignalLogger logger;
+  private Runnable autoSmartDashboardUpdate;
+  private final Timer autoSmartDashboardTimer = new Timer();
+  private static final double UPDATE_RATE = 0.05;
+  public static Autos autos;
+  public static BLinesField field = new BLinesField();
+  private final SimWrapper m_simWrapper;
+  private final LoggedNetworkBoolean autoModeResetsGroundTruth =
+      new LoggedNetworkBoolean("Auto-mode resets Ground Truth", true);
 
   // Cached time for robot.periodic()
   private double LAST_TIME = 0;
@@ -90,18 +97,27 @@ public class Robot extends TimedRobot {
     mechanismRobot = new Mechanism2d(Units.inchesToMeters(30), Units.inchesToMeters(24));
     SmartDashboard.putData("Mechanism2d", mechanismRobot);
     subsystems = new Subsystems(mechanismRobot);
+    autos = new Autos();
+    autos.init(subsystems);
+    autos.configure(subsystems);
+    // $VISIONSIM - Wrapper for sim features
+    if (Robot.isSimulation()) {
+      m_simWrapper = new SimWrapper(subsystems.drivebaseSubsystem, this::resetRobotPose);
+    } else {
+      m_simWrapper = null;
+    }
+
+    // $VISIONSIM - Wrapper for sim features
+    if (Robot.isSimulation() && m_simWrapper != null) {
+      ShowVisionOnField showVisionOnField =
+          new ShowVisionOnField(null, m_simWrapper.getSimDebugField());
+      if (subsystems.visionSubsystem != null) {
+        subsystems.visionSubsystem.setShowVisionOnField(showVisionOnField);
+      }
+    }
 
     controls = new Controls(subsystems);
 
-    if (DRIVEBASE_ENABLED) {
-      AutoBuilderConfig.buildAuto(subsystems.drivebaseSubsystem, false);
-    }
-    AutoLogic.init(subsystems);
-    if (Robot.isSimulation()) {
-      robotSim = new RobotSim(subsystems.drivebaseSubsystem);
-    } else {
-      robotSim = null;
-    }
     CommandScheduler.getInstance()
         .onCommandInitialize(
             command -> DataLogManager.log("Command initialized: " + command.getName()));
@@ -119,11 +135,12 @@ public class Robot extends TimedRobot {
     SmartDashboard.putData(CommandScheduler.getInstance());
 
     if (SubsystemConstants.DRIVEBASE_ENABLED) {
-      AutoLogic.initCommandsAndPaths(false);
-      AutonomousField.initSmartDashBoard(() -> "Field", 0, 0, this::addPeriodic);
+      // AutoLogic.initCommandsAndPaths(false);
+      autoSmartDashboardUpdate = field.initSmartDashBoard(() -> "Field", 0, 0, autos);
+      autoSmartDashboardTimer.start();
 
-      AutoLogic.initSmartDashBoard();
-      CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
+      //   AutoLogic.initAdvantageKit();
+      //  CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
     }
     WebServer.start(5800, Filesystem.getDeployDirectory().getPath());
 
@@ -149,7 +166,7 @@ public class Robot extends TimedRobot {
    * <p>This runs after the mode specific periodic functions, but before LiveWindow and
    * SmartDashboard integrated updating.
    */
-  @Override
+@Override
   public void robotPeriodic() {
     // Resume logging every X seconds
     double time = Timer.getFPGATimestamp();
@@ -158,21 +175,33 @@ public class Robot extends TimedRobot {
       DataLogManager.getLog().resume();
     }
 
+    // $VISIONSIM - Wrapper for sim features
+    if (Robot.isSimulation() && m_simWrapper != null) {
+      // NOTE: We run the vision period FIRST in robotPeriodic, since it updates
+      // NetworkTables with the limelight data, in-case any code in this loop
+      // needs that info and doesnt want it delayed 20ms.
+      m_simWrapper.robotPeriodic();
+    }
+
+    if (subsystems.visionSubsystem != null && subsystems.drivebaseSubsystem != null) {
+      subsystems.visionSubsystem.update();
+    }
     // var robotState = subsystems.drivebaseSubsystem.getState();
     // LauncherConstants.update(robotState.Pose, subsystems.drivebaseSubsystem);
 
-    // Runs the Scheduler. This is responsible for polling buttons, adding
-    // newly-scheduled
-    // commands, running already-scheduled commands, removing finished or
-    // interrupted commands,
-    // and running subsystem periodic() methods. This must be called from the
-    // robot's periodic
+    // Runs the Scheduler.  This is responsible for polling buttons, adding newly-scheduled
+    // commands, running already-scheduled commands, removing finished or interrupted commands,
+    // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
+    if (autoSmartDashboardTimer.advanceIfElapsed(UPDATE_RATE)) {
+      autoSmartDashboardUpdate.run();
+    }
     CommandScheduler.getInstance().run();
     driveBaseSim.update();
+
     LauncherConstants.UpdateNT(subsystems.drivebaseSubsystem.getState().Pose);
 
-    SmartDashboard.putNumber("GCCount", GCMonitor.getGcCount());
+    Logger.recordOutput("GCCount", GCMonitor.getGcCount());
   }
 
   /** This function is called once each time the robot enters Disabled mode. */
@@ -189,7 +218,14 @@ public class Robot extends TimedRobot {
 
   /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
   @Override
-  public void autonomousInit() {}
+  public void autonomousInit() {
+    Pose2d startingPose = autos.getSelectedAutoStartingPoseForAlliance();
+    subsystems.drivebaseSubsystem.resetPose(startingPose);
+    if (m_simWrapper != null && autoModeResetsGroundTruth.get()) {
+      m_simWrapper.resetSimPose(startingPose);
+    }
+    CommandScheduler.getInstance().schedule(autos.selectedCommand());
+  }
 
   /** This function is called periodically during autonomous. */
   @Override
@@ -226,7 +262,21 @@ public class Robot extends TimedRobot {
   /** This function is called periodically whilst in simulation. */
   @Override
   public void simulationPeriodic() {
+    // $VISIONSIM - Wrapper for sim features
+    if (m_simWrapper != null) {
+      m_simWrapper.simulationPeriodic();
+    }
+  }
 
-    robotSim.updateFuelSim();
+  /** Only used in simulation to reset robot pose */
+  private void resetRobotPose(Pose2d pose) {
+    if (Robot.isSimulation()) {
+      DataLogManager.log("Robot pose reset to: " + pose);
+
+      subsystems.drivebaseSubsystem.resetPose(pose);
+
+      // $VISIONSIM - Clean reset
+      m_simWrapper.resetSimPose(pose);
+    }
   }
 }
