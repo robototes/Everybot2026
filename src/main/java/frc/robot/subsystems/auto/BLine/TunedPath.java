@@ -1,4 +1,4 @@
-package frc.robot.subsystems.auto.BLine;
+package frc.robot.subsystems.auto.Bline;
 
 import frc.robot.lib.BLine.Path;
 

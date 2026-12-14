@@ -1,4 +1,4 @@
-package frc.robot.subsystems.auto.BLine;
+package frc.robot.subsystems.auto.Bline;
 
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.SwerveRequest.PointWheelsAt;
@@ -100,6 +100,7 @@ public class Autos {
   private final TunedPath tunedPath4 = TunedPath.of("SOTM TEST", 0.15);
   private final TunedPath tunedPath5 = TunedPath.of("FIRST SLOW", 0.15);
   private final TunedPath tunedPath6 = TunedPath.of("secondneutraltrench SLOW", 0.15);
+  private final TunedPath tunedPath7 = TunedPath.of("EveryBot Path 1", 1.8);
 
   /** Field visualization used to display autonomous path information. */
   private final Field2d field = new Field2d();
@@ -214,6 +215,7 @@ public class Autos {
     pathsMap.put("TRIPLE TRENCH", List.of(path8, path7, path10));
     pathsMap.put("OTHER TRIPLE TRENCH", List.of(path12, path11, path10));
     pathsMap.put("Single Sweep SOTM TEST", List.of(path12, path4));
+    pathsMap.put("EveryBot TEST", List.of(TunedPath.getPath(tunedPath7)));
 
     pathsMap.values().forEach(pathList -> pathList.forEach(p -> paths.add(p)));
 
@@ -363,6 +365,13 @@ public class Autos {
                 getFollowPath(path12, true),
                 getFollowPath(path11, false),
                 getFollowPath(path10, false)));
+                  autoChooser.addCmd(
+        "EveryBot TEST",
+        () ->
+            Commands.sequence(
+                Commands.waitSeconds(getDelay()),
+                followUntil(tunedPath7,true)));
+                
 
     autosRegistered = true;
   }

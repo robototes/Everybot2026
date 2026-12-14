@@ -1,4 +1,4 @@
-package frc.robot.subsystems.auto.BLine;
+package frc.robot.subsystems.auto.Bline;
 
 import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
