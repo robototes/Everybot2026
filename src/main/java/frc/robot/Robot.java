@@ -18,7 +18,6 @@ import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.PowerDistribution;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.RobotController;
-import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.livewindow.LiveWindow;
 import edu.wpi.first.wpilibj.smartdashboard.Mechanism2d;
@@ -36,7 +35,6 @@ import frc.robot.util.DriveStateSignalLogger;
 import frc.robot.util.GCMonitor;
 import frc.robot.util.HubShiftUtil;
 import frc.robot.util.tuning.LauncherConstants;
-
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
@@ -118,7 +116,7 @@ public class Robot extends LoggedRobot {
       }
     }
 
-    controls = new Controls(subsystems,m_simWrapper);
+    controls = new Controls(subsystems, m_simWrapper);
 
     CommandScheduler.getInstance()
         .onCommandInitialize(
@@ -168,7 +166,7 @@ public class Robot extends LoggedRobot {
    * <p>This runs after the mode specific periodic functions, but before LiveWindow and
    * SmartDashboard integrated updating.
    */
-@Override
+  @Override
   public void robotPeriodic() {
     // Resume logging every X seconds
     double time = Timer.getFPGATimestamp();

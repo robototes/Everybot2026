@@ -327,8 +327,8 @@ public class Autos {
 
     if (autosRegistered) return;
     /* autoChooser.addCmd(
-        "default",
-        () -> Commands.sequence(Commands.waitSeconds(getDelay()), followUntil(tunedPath3, true))); */
+    "default",
+    () -> Commands.sequence(Commands.waitSeconds(getDelay()), followUntil(tunedPath3, true))); */
 
     autoChooser.addCmd(
         "SOTM TEST",
@@ -365,13 +365,9 @@ public class Autos {
                 getFollowPath(path12, true),
                 getFollowPath(path11, false),
                 getFollowPath(path10, false)));
-                  autoChooser.addCmd(
+    autoChooser.addCmd(
         "EveryBot TEST",
-        () ->
-            Commands.sequence(
-                Commands.waitSeconds(getDelay()),
-                followUntil(tunedPath7,true)));
-                
+        () -> Commands.sequence(Commands.waitSeconds(getDelay()), followUntil(tunedPath7, true)));
 
     autosRegistered = true;
   }

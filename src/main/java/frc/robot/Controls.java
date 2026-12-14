@@ -30,7 +30,7 @@ public class Controls {
   private static final int TEST_CONTROLLER_PORT = 1;
   private static final double JOYSTICK_DEADBAND = 0.1;
   private final Subsystems s;
-    private final SimWrapper m_simWrapper;
+  private final SimWrapper m_simWrapper;
   private static final double SWERVE_DEADBAND = 0.001;
   private final SwerveRequest.SwerveDriveBrake brake = new SwerveRequest.SwerveDriveBrake();
 
@@ -42,9 +42,9 @@ public class Controls {
 
   public static final double MaxSpeed = AlphaTunerConstants.kSpeedAt12Volts.in(MetersPerSecond);
 
-  public Controls(Subsystems subsystems,SimWrapper simWrapper) {
+  public Controls(Subsystems subsystems, SimWrapper simWrapper) {
     s = subsystems;
-     m_simWrapper = simWrapper;
+    m_simWrapper = simWrapper;
     configureIntake();
     // Configure the trigger bindings
     configureFlywheelBindings();
@@ -106,14 +106,13 @@ public class Controls {
       // Stop running this method
       return;
     }
-      SmartDashboard.putData(
-          "Sim/Reset to Start Pose",
-          s.drivebaseSubsystem
-              .runOnce(
-                  () -> m_simWrapper.cycleResetPosition(Robot.autos.getSelectedAutoStartingPose()))
-              .ignoringDisable(true)
-              .withName("Reset to Start Pose"));
-
+    SmartDashboard.putData(
+        "Sim/Reset to Start Pose",
+        s.drivebaseSubsystem
+            .runOnce(
+                () -> m_simWrapper.cycleResetPosition(Robot.autos.getSelectedAutoStartingPose()))
+            .ignoringDisable(true)
+            .withName("Reset to Start Pose"));
 
     // readyToShoot = GetTargetFromPose.autoShoot(s.drivebaseSubsystem);
 
