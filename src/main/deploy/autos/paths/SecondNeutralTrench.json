@@ -13,11 +13,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.93,
-      "lib_key": "intake"
-    },
-    {
       "type": "translation",
       "x_meters": 5.90891,
       "y_meters": 0.65994,

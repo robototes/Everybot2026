@@ -38,11 +38,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.08,
-      "lib_key": "intake"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "x_meters": 13.32548,

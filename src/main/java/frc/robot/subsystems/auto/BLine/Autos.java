@@ -324,9 +324,9 @@ public class Autos {
   private void registerAutos() {
 
     if (autosRegistered) return;
-    autoChooser.addCmd(
+    /* autoChooser.addCmd(
         "default",
-        () -> Commands.sequence(Commands.waitSeconds(getDelay()), followUntil(tunedPath3, true)));
+        () -> Commands.sequence(Commands.waitSeconds(getDelay()), followUntil(tunedPath3, true))); */
 
     autoChooser.addCmd(
         "SOTM TEST",

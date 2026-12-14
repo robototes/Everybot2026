@@ -27,11 +27,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.18,
-      "lib_key": "intake"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "handoff_mode": "progress",
@@ -52,22 +47,12 @@
       "intermediate_handoff_radius_meters": 0.47
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.3,
-      "lib_key": "SOTMOn"
-    },
-    {
-      "type": "event_trigger",
-      "t_ratio": 0.7,
-      "lib_key": "SOTMOff"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "handoff_mode": "progress",
         "x_meters": 8.12134,
         "y_meters": 3.31004,
-        "intermediate_handoff_radius_meters": 0.296,
+        "intermediate_handoff_radius_meters": 0.324,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
@@ -81,7 +66,7 @@
         "handoff_mode": "progress",
         "x_meters": 7.04,
         "y_meters": 0.85748,
-        "intermediate_handoff_radius_meters": 0.478,
+        "intermediate_handoff_radius_meters": 0.675,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {

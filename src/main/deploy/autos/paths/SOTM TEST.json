@@ -27,16 +27,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.18,
-      "lib_key": "intake"
-    },
-    {
-      "type": "event_trigger",
-      "t_ratio": 0.56,
-      "lib_key": "SOTMOn"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "handoff_mode": "progress",
@@ -48,11 +38,6 @@
         "rotation_radians": 3.83972,
         "profiled_rotation": true
       }
-    },
-    {
-      "type": "event_trigger",
-      "t_ratio": 0.7,
-      "lib_key": "SOTMOff"
     },
     {
       "type": "waypoint",

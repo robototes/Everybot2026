@@ -37,6 +37,7 @@ import frc.robot.util.GCMonitor;
 import frc.robot.util.HubShiftUtil;
 import frc.robot.util.tuning.LauncherConstants;
 
+import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 
@@ -45,7 +46,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
  * the TimedRobot documentation. If you change the name of this class or the package after creating
  * this project, you must also update the Main.java file in the project.
  */
-public class Robot extends TimedRobot {
+public class Robot extends LoggedRobot {
 
   private final Controls controls;
   public final Subsystems subsystems;
@@ -82,6 +83,7 @@ public class Robot extends TimedRobot {
       DataLogManager.start("", "", DATA_LOG_FLUSH_PERIOD_S);
       DriverStation.startDataLog(DataLogManager.getLog(), true);
     }
+    Logger.start();
     PDH = new PowerDistribution(Hardware.PDH_ID, PowerDistribution.ModuleType.kRev);
     LiveWindow.disableAllTelemetry();
     LiveWindow.enableTelemetry(PDH);
@@ -116,7 +118,7 @@ public class Robot extends TimedRobot {
       }
     }
 
-    controls = new Controls(subsystems);
+    controls = new Controls(subsystems,m_simWrapper);
 
     CommandScheduler.getInstance()
         .onCommandInitialize(

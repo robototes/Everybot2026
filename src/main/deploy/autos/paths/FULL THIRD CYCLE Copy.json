@@ -27,11 +27,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.18,
-      "lib_key": "intake"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "handoff_mode": "progress",
@@ -56,16 +51,6 @@
       "y_meters": 1.93367,
       "intermediate_handoff_radius_meters": 0.17,
       "handoff_radius_source": "auto"
-    },
-    {
-      "type": "event_trigger",
-      "t_ratio": 0.3,
-      "lib_key": "SOTMOn"
-    },
-    {
-      "type": "event_trigger",
-      "t_ratio": 0.7,
-      "lib_key": "SOTMOff"
     },
     {
       "type": "waypoint",

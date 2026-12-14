@@ -26,11 +26,6 @@
       }
     },
     {
-      "type": "event_trigger",
-      "t_ratio": 0.06,
-      "lib_key": "intake"
-    },
-    {
       "type": "waypoint",
       "translation_target": {
         "handoff_mode": "radius",

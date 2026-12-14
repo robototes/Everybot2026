@@ -9,10 +9,12 @@ import static edu.wpi.first.units.Units.MetersPerSecond;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.generated.AlphaTunerConstants;
+import frc.robot.sim.SimWrapper;
 import frc.robot.util.GetTargetFromPose;
 import frc.robot.util.tuning.WheelRadiusCharacterization;
 
@@ -28,6 +30,7 @@ public class Controls {
   private static final int TEST_CONTROLLER_PORT = 1;
   private static final double JOYSTICK_DEADBAND = 0.1;
   private final Subsystems s;
+    private final SimWrapper m_simWrapper;
   private static final double SWERVE_DEADBAND = 0.001;
   private final SwerveRequest.SwerveDriveBrake brake = new SwerveRequest.SwerveDriveBrake();
 
@@ -39,8 +42,9 @@ public class Controls {
 
   public static final double MaxSpeed = AlphaTunerConstants.kSpeedAt12Volts.in(MetersPerSecond);
 
-  public Controls(Subsystems subsystems) {
+  public Controls(Subsystems subsystems,SimWrapper simWrapper) {
     s = subsystems;
+     m_simWrapper = simWrapper;
     configureIntake();
     // Configure the trigger bindings
     configureFlywheelBindings();
@@ -102,6 +106,14 @@ public class Controls {
       // Stop running this method
       return;
     }
+      SmartDashboard.putData(
+          "Sim/Reset to Start Pose",
+          s.drivebaseSubsystem
+              .runOnce(
+                  () -> m_simWrapper.cycleResetPosition(Robot.autos.getSelectedAutoStartingPose()))
+              .ignoringDisable(true)
+              .withName("Reset to Start Pose"));
+
 
     // readyToShoot = GetTargetFromPose.autoShoot(s.drivebaseSubsystem);
 
