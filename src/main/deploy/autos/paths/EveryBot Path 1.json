@@ -18,13 +18,57 @@
       "translation_target": {
         "x_meters": 7.07,
         "y_meters": 0.67,
-        "intermediate_handoff_radius_meters": 0.25,
+        "intermediate_handoff_radius_meters": 0.218,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
         "rotation_radians": 3.14159,
         "profiled_rotation": true
       }
+    },
+    {
+      "type": "waypoint",
+      "translation_target": {
+        "handoff_mode": "progress",
+        "x_meters": 7.95282,
+        "y_meters": 1.70441,
+        "intermediate_handoff_radius_meters": 0.348,
+        "handoff_radius_source": "auto"
+      },
+      "rotation_target": {
+        "rotation_radians": 0.03491,
+        "profiled_rotation": true
+      }
+    },
+    {
+      "type": "waypoint",
+      "translation_target": {
+        "handoff_mode": "progress",
+        "x_meters": 6.70146,
+        "y_meters": 2.01327,
+        "intermediate_handoff_radius_meters": 0.271,
+        "handoff_radius_source": "auto"
+      },
+      "rotation_target": {
+        "rotation_radians": -2.19717,
+        "profiled_rotation": true
+      }
+    },
+    {
+      "type": "translation",
+      "handoff_mode": "progress",
+      "x_meters": 6.57463,
+      "y_meters": 0.99799,
+      "intermediate_handoff_radius_meters": 0.227,
+      "handoff_radius_source": "auto"
+    },
+    {
+      "type": "translation",
+      "handoff_mode": "progress",
+      "x_meters": 5.37913,
+      "y_meters": 0.51284,
+      "intermediate_handoff_radius_meters": 0.269,
+      "handoff_radius_source": "auto"
     },
     {
       "type": "waypoint",
@@ -53,6 +97,18 @@
         "value": 1.6,
         "start_ordinal": 1,
         "end_ordinal": 2,
+        "source": "auto_velocity"
+      },
+      {
+        "value": 1.29,
+        "start_ordinal": 3,
+        "end_ordinal": 3,
+        "source": "auto_velocity"
+      },
+      {
+        "value": 1.6,
+        "start_ordinal": 4,
+        "end_ordinal": 6,
         "source": "auto_velocity"
       }
     ],
